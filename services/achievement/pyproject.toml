@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "accelbyte-py-sdk-service-achievement"
+version = "1.0.0"
+description = "AccelByte Python SDK v2 achievement service (generated)."
+license = { text = "MIT" }
+classifiers = ["License :: OSI Approved :: MIT License"]
+requires-python = ">=3.10"
+dependencies = ["accelbyte-py-sdk-core>=1.0.0"]
+
+# accelbyte_sdk and accelbyte_sdk.services are owned by other distributions,
+# so this package ships only accelbyte_sdk.services.achievement and its subpackages.
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["accelbyte_sdk.services.achievement*"]
+namespaces = true

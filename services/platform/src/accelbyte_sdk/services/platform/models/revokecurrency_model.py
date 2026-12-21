@@ -1,0 +1,37 @@
+# Copyright (c) 2026 AccelByte Inc.
+# Licensed under the MIT License. See the LICENSE.md file in the repository root for details.
+# Code generated. DO NOT EDIT.
+
+from __future__ import annotations
+from dataclasses import dataclass
+from typing import Any
+
+
+@dataclass(kw_only=True)
+class RevokeCurrency:
+    """Currency revocation details for a wallet debit."""
+
+    balance_origin: str | None = None
+    """Origin of the wallet balance to debit."""
+    currency_code: str | None = None
+    """ISO 4217 currency code of the wallet to debit."""
+    namespace: str | None = None
+    """Currency namespace"""
+
+    @classmethod
+    def from_dict(cls, d: dict[str, Any]) -> "RevokeCurrency":
+        return cls(
+            balance_origin=d.get("balanceOrigin"),
+            currency_code=d.get("currencyCode"),
+            namespace=d.get("namespace"),
+        )
+
+    def to_dict(self) -> dict[str, Any]:
+        out: dict[str, Any] = {}
+        if self.balance_origin is not None:
+            out["balanceOrigin"] = self.balance_origin
+        if self.currency_code is not None:
+            out["currencyCode"] = self.currency_code
+        if self.namespace is not None:
+            out["namespace"] = self.namespace
+        return out

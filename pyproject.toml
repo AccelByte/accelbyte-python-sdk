@@ -1,3 +1,34 @@
-[build-system]
-requires = ["setuptools", "wheel"]
-build-backend = "setuptools.build_meta"
+# Workspace-level tooling only. Each package has its own pyproject.toml:
+#   core/            accelbyte-py-sdk-core
+#   services/iam/    accelbyte-py-sdk-service-iam
+#   services/lobby/  accelbyte-py-sdk-service-lobby
+#   services/login_queue/  accelbyte-py-sdk-service-loginqueue
+#   services/basic/  accelbyte-py-sdk-service-basic
+#   services/gdpr/  accelbyte-py-sdk-service-gdpr
+#   services/legal/  accelbyte-py-sdk-service-legal
+#   services/game_telemetry/  accelbyte-py-sdk-service-gametelemetry
+#   services/reporting/  accelbyte-py-sdk-service-reporting
+#   services/csm/  accelbyte-py-sdk-service-csm
+#   services/session/  accelbyte-py-sdk-service-session
+#   services/matchmaking/  accelbyte-py-sdk-service-matchmaking
+#   services/session_history/  accelbyte-py-sdk-service-sessionhistory
+#   services/group/  accelbyte-py-sdk-service-group
+#   services/ams/  accelbyte-py-sdk-service-ams
+#   services/chat/  accelbyte-py-sdk-service-chat
+#   services/dshub/  accelbyte-py-sdk-service-dshub
+#   services/watchdog/  accelbyte-py-sdk-service-watchdog
+#   services/challenge/  accelbyte-py-sdk-service-challenge
+#   services/cloud_save/  accelbyte-py-sdk-service-cloudsave
+#   services/inventory/  accelbyte-py-sdk-service-inventory
+#   services/leaderboard/  accelbyte-py-sdk-service-leaderboard
+#   services/platform/  accelbyte-py-sdk-service-platform
+#   services/season_pass/  accelbyte-py-sdk-service-seasonpass
+#   services/social/  accelbyte-py-sdk-service-social
+#   services/ugc/  accelbyte-py-sdk-service-ugc
+#   wrappers/        accelbyte-py-sdk-wrappers
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+pythonpath = ["core/src", "services/iam/src", "services/lobby/src", "services/login_queue/src", "services/basic/src", "services/gdpr/src", "services/legal/src", "services/game_telemetry/src", "services/reporting/src", "services/csm/src", "services/session/src", "services/matchmaking/src", "services/session_history/src", "services/group/src", "services/ams/src", "services/chat/src", "services/dshub/src", "services/watchdog/src", "services/challenge/src", "services/cloud_save/src", "services/inventory/src", "services/leaderboard/src", "services/platform/src", "services/season_pass/src", "services/social/src", "services/ugc/src", "wrappers/src"]
+testpaths = ["core/tests", "services/iam/tests", "services/lobby/tests", "services/group/tests", "services/chat/tests", "wrappers/tests"]
+addopts = "--import-mode=importlib"

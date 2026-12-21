@@ -1,0 +1,32 @@
+# Copyright (c) 2026 AccelByte Inc.
+# Licensed under the MIT License. See the LICENSE.md file in the repository root for details.
+# Code generated. DO NOT EDIT.
+
+from __future__ import annotations
+from dataclasses import dataclass
+from typing import Any
+
+
+@dataclass(kw_only=True)
+class Permission:
+    """Permission entry with a resource identifier and the allowed action bitmask."""
+
+    action: int | None = None
+    """Bitmask of allowed actions (1=CREATE, 2=READ, 4=UPDATE, 8=DELETE)."""
+    resource: str | None = None
+    """Resource identifier string for the permission."""
+
+    @classmethod
+    def from_dict(cls, d: dict[str, Any]) -> "Permission":
+        return cls(
+            action=d.get("action"),
+            resource=d.get("resource"),
+        )
+
+    def to_dict(self) -> dict[str, Any]:
+        out: dict[str, Any] = {}
+        if self.action is not None:
+            out["action"] = self.action
+        if self.resource is not None:
+            out["resource"] = self.resource
+        return out
