@@ -51,8 +51,7 @@ A runnable end-to-end example lives in
 
 > **Note:** raw requests are advanced usage. Prefer the generated
 > services (see [Calling services](#calling-services)) and use
-> `sdk.raw()` only for endpoints no installed service covers. This
-> section will move to a separate advanced-usage document.
+> `sdk.raw()` only for endpoints no installed service covers.
 
 `sdk.raw()` returns a fresh `HttpRequestBuilder`. It does not prepend
 `base_url` or fill in `{namespace}`: pass an absolute URL and set path

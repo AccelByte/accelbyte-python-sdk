@@ -9,7 +9,7 @@ The SDK is split into separately installable packages that share the
 |----------------------|-----------------|------------------------------|-------------------------------------------|
 | `accelbyte-py-sdk-core` | `core/`         | `accelbyte_sdk`, `accelbyte_sdk.core` | `AccelByteSDK` and the core layer. No service code. |
 | `accelbyte-py-sdk-service-<svc>` | `services/<svc>/` | `accelbyte_sdk.services.<svc>` | Generated service, depends on core. `<svc>` is one of `achievement`, `ams`, `basic`, `challenge`, `chat`, `cloud_save`, `csm`, `dshub`, `game_telemetry`, `gdpr`, `group`, `iam`, `inventory`, `leaderboard`, `legal`, `lobby`, `login_queue`, `matchmaking`, `platform`, `reporting`, `season_pass`, `session`, `session_history`, `social`, `ugc`, `watchdog`. In the package name `<svc>` has no hyphens or underscores, for example `cloudsave`, `gametelemetry`, `loginqueue`, `seasonpass`, `sessionhistory`. |
-| `accelbyte-py-sdk-wrappers` | `wrappers/` | `accelbyte_sdk.wrappers` | Handwritten helpers above the services (login and logout, managed WebSocket services). Depends on core and IAM; the managed WebSocket services need the matching service (extras `lobby`, `chat`, `dshub`, `watchdog`). |
+| `accelbyte-py-sdk-wrappers` | `wrappers/` | `accelbyte_sdk.wrappers` | Handwritten helpers above the services (login and logout, managed WebSocket services). Depends on core, IAM and Basic; the managed WebSocket services need the matching service (extras `lobby`, `chat`, `dshub`, `watchdog`). |
 
 Core runs on its own; a service needs core. No core or service code
 depends on the wrappers. Service code is generated

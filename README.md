@@ -2,13 +2,9 @@
 
 Async Python SDK for AccelByte Gaming Services.
 
-> **Status:** The core
-> layer (configuration, logging, HTTP pipeline, retry, caching,
-> scheduling, token management), the wrappers and the packaged generated
-> services listed in [Architecture](docs/architecture.md) are available.
-> Generated services in `services/` without a `pyproject.toml` (challenge,
-> cloud_save, inventory, leaderboard, platform, season_pass, social, ugc) are
-> not packaged yet.
+> **Status:** The core layer (configuration, logging, HTTP pipeline, retry, caching,
+> scheduling, token management), the wrappers and the generated services listed in
+> [Architecture](docs/architecture.md) are available.
 
 ## What this is
 
@@ -30,7 +26,21 @@ depends on the wrappers. Service code is generated; do not edit it by hand.
 
 ## Install
 
-From a checkout of this repository:
+Install the wrappers and the services you use. Core comes with them, and the wrappers also bring the IAM and Basic services.
+
+```bash
+pip install accelbyte-py-sdk-wrappers accelbyte-py-sdk-service-lobby
+```
+
+With [uv](https://docs.astral.sh/uv/), inside a project:
+
+```bash
+uv add accelbyte-py-sdk-wrappers accelbyte-py-sdk-service-lobby
+```
+
+Without the wrappers, install a service on its own, for example `accelbyte-py-sdk-service-iam`.
+
+To work from a checkout of this repository instead:
 
 ```bash
 pip install -e "core[dev]" -e services/iam -e services/lobby -e wrappers

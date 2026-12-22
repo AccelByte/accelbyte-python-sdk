@@ -8,7 +8,7 @@ from importlib.metadata import PackageNotFoundError, version
 _USER_AGENT_PRODUCT = "accelbyte-python-sdk"
 _DISTRIBUTIONS = ("accelbyte-py-sdk-core", "accelbyte-py-sdk")
 # Reported when the distribution is not installed (running from a source tree, e.g. the sidecar).
-DEFAULT_SDK_VERSION = "1.0.0"
+DEFAULT_SDK_VERSION = "1.0.1"
 
 
 def sdk_version() -> str:

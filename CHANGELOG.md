@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+### [1.0.1] (2026-12-22)
+
+### Documentations
+
+* install from PyPI with pip or uv, and drop the note about unpackaged services
+
 ## [1.0.0] (2026-12-21)
 
 First release of the modular AccelByte Python SDK, as version 1.0.0, after 0.85.1. The core, each service and the wrappers are separate packages, so you can install only the services you need. The wrappers package adds login and token management and the managed WebSockets for Lobby, Chat, DSHub and Watchdog.

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "accelbyte-py-sdk-core"
-version = "1.0.0"
+version = "1.0.1"
 description = "AccelByte Python SDK v2 core: HTTP, auth, config and caching. Contains no service code."
 license = { text = "MIT" }
 classifiers = ["License :: OSI Approved :: MIT License"]
