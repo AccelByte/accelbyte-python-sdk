@@ -40,6 +40,9 @@ uv add accelbyte-py-sdk-wrappers accelbyte-py-sdk-service-lobby
 
 Without the wrappers, install a service on its own, for example `accelbyte-py-sdk-service-iam`.
 
+> Still on a 0.x release? 0.x is no longer maintained. Pin `accelbyte-py-sdk-core<1` so that
+> your install does not pick up version 1.
+
 To work from a checkout of this repository instead:
 
 ```bash

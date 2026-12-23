@@ -1,6 +1,9 @@
 # Copyright (c) 2026 AccelByte Inc.
 # Licensed under the MIT License. See the LICENSE.md file in the repository root for details.
 
+import asyncio
+import contextlib
+
 import httpx
 from accelbyte_sdk.core.interfaces.http_client import HttpClient
 from accelbyte_sdk.core.types.http_request import HttpRequest
@@ -15,6 +18,7 @@ class DefaultHttpClient(HttpClient):
         self._timeout = httpx.Timeout(timeout=timeout, connect=connect_timeout)
         self._connect_timeout = connect_timeout
         self._client: httpx.AsyncClient | None = None
+        self._building: asyncio.Task[httpx.AsyncClient] | None = None
 
     async def __aenter__(self) -> "DefaultHttpClient":
         return self
@@ -22,21 +26,34 @@ class DefaultHttpClient(HttpClient):
     async def __aexit__(self, *exc_info: object) -> None:
         await self.aclose()
 
-    def _get_client(self) -> httpx.AsyncClient:
+    async def _get_client(self) -> httpx.AsyncClient:
         # Created lazily so the pool binds to the event loop that uses it,
         # then reused so connections and TLS sessions are kept alive.
-        if self._client is None or self._client.is_closed:
-            self._client = httpx.AsyncClient(timeout=self._timeout)
+        if self._client is not None and not self._client.is_closed:
+            return self._client
+        # One build shared by all concurrent callers; a cancelled caller does not cancel it.
+        if self._building is None or self._building.done():
+            self._building = asyncio.create_task(self._build_client())
+        return await asyncio.shield(self._building)
+
+    async def _build_client(self) -> httpx.AsyncClient:
+        # Building a client loads the TLS trust store, which would stall the loop.
+        self._client = await asyncio.to_thread(httpx.AsyncClient, timeout=self._timeout)
         return self._client
 
     async def aclose(self) -> None:
-        if self._client is not None:
-            await self._client.aclose()
-            self._client = None
+        building = self._building
+        if building is not None and not building.done():
+            # Let the build finish so the client it creates gets closed too.
+            with contextlib.suppress(Exception):
+                await asyncio.shield(building)
+        client, self._client = self._client, None
+        if client is not None:
+            await client.aclose()
 
     async def send(self, request: HttpRequest) -> Result[HttpResponse]:
         try:
-            resp = await self._get_client().request(
+            resp = await (await self._get_client()).request(
                 method=request.method,
                 url=request.url,
                 headers=request.headers,

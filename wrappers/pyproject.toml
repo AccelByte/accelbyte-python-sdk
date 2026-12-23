@@ -4,19 +4,20 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "accelbyte-py-sdk-wrappers"
-version = "1.0.1"
+version = "1.0.2"
 description = "AccelByte Python SDK v2 wrapper layer: handwritten helpers above the generated services."
+readme = "README.md"
 license = { text = "MIT" }
 classifiers = ["License :: OSI Approved :: MIT License"]
 requires-python = ">=3.10"
-dependencies = ["accelbyte-py-sdk-core>=1.0.1", "accelbyte-py-sdk-service-iam>=1.0.1", "accelbyte-py-sdk-service-basic>=1.0.1"]
+dependencies = ["accelbyte-py-sdk-core>=1.0.2", "accelbyte-py-sdk-service-iam>=1.0.2", "accelbyte-py-sdk-service-basic>=1.0.2"]
 
 # Managed WebSocket services need the generated service they wrap.
 [project.optional-dependencies]
-lobby = ["accelbyte-py-sdk-service-lobby>=1.0.1"]
-chat = ["accelbyte-py-sdk-service-chat>=1.0.1"]
-dshub = ["accelbyte-py-sdk-service-dshub>=1.0.1"]
-watchdog = ["accelbyte-py-sdk-service-watchdog>=1.0.1"]
+lobby = ["accelbyte-py-sdk-service-lobby>=1.0.2"]
+chat = ["accelbyte-py-sdk-service-chat>=1.0.2"]
+dshub = ["accelbyte-py-sdk-service-dshub>=1.0.2"]
+watchdog = ["accelbyte-py-sdk-service-watchdog>=1.0.2"]
 
 # accelbyte_sdk is owned by accelbyte-py-sdk-core, so this package ships only
 # accelbyte_sdk.wrappers and its subpackages.

@@ -97,14 +97,14 @@ async def test_sdk_raw_execute_works(respx_mock):
 
 async def test_sdk_close_closes_owned_http_client():
     sdk = make_sdk()
-    pool = sdk._http_client._inner._get_client()
+    pool = await sdk._http_client._inner._get_client()
     await sdk.close()
     assert pool.is_closed
 
 
 async def test_sdk_close_does_not_close_external_http_client():
     external = DefaultHttpClient()
-    pool = external._get_client()
+    pool = await external._get_client()
     sdk = make_sdk(http_client=external)
     await sdk.close()
     assert not pool.is_closed
@@ -113,7 +113,7 @@ async def test_sdk_close_does_not_close_external_http_client():
 
 async def test_sdk_async_context_manager_closes():
     async with make_sdk() as sdk:
-        pool = sdk._http_client._inner._get_client()
+        pool = await sdk._http_client._inner._get_client()
     assert pool.is_closed
 
 

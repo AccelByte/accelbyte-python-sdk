@@ -4,12 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "accelbyte-py-sdk-service-iam"
-version = "1.0.1"
+version = "1.0.2"
 description = "AccelByte Python SDK v2 IAM service (generated)."
+readme = "README.md"
 license = { text = "MIT" }
 classifiers = ["License :: OSI Approved :: MIT License"]
 requires-python = ">=3.10"
-dependencies = ["accelbyte-py-sdk-core>=1.0.1"]
+dependencies = ["accelbyte-py-sdk-core>=1.0.2"]
 
 # accelbyte_sdk and accelbyte_sdk.services are owned by other distributions,
 # so this package ships only accelbyte_sdk.services.iam and its subpackages.

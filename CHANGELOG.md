@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+### [1.0.2] (2026-12-23)
+
+### Bug Fixes
+
+* **http:** build the HTTP client off the event loop on the first request
+
+### Documentations
+
+* add a description to every package, so the PyPI pages are not empty
+
 ### [1.0.1] (2026-12-22)
 
 ### Documentations
